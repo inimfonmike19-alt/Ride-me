@@ -1,18 +1,452 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
-
-# Other files and folders
-.settings/
-
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
-
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+‎+    1 <!DOCTYPE html>
+‎+    2 <html lang="en">
+‎+    3 <head>
+‎+    4     <meta charset="UTF-8">
+‎+    5     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎+    6     <title>MoveAfrika - Unified Mobility Platform</title>
+‎+    7     <script src="https://cdn.tailwindcss.com"></script>
+‎+    8     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+‎+    9     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+‎+   10     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+‎+   11     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+‎+   12     <script>
+‎+   13         tailwind.config = {
+‎+   14             darkMode: 'class',
+‎+   15             theme: {
+‎+   16                 extend: {
+‎+   17                     colors: {
+‎+   18                         primary: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' },
+‎+   19                         accent: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12' },
+‎+   20                         earth: { 50: '#fefce8', 100: '#fef9c3', 200: '#fef08a', 300: '#fde047', 400: '#facc15', 500: '#eab308', 600: '#ca8a04', 700: '#a16207', 800: '#854d0e', 900: '#713f12' },
+‎+   21                         surface: { light: '#f8fafc', dark: '#0f172a' },
+‎+   22                         card: { light: '#ffffff', dark: '#1e293b' }
+‎+   23                     },
+‎+   24                     fontFamily: {
+‎+   25                         sans: ['Plus Jakarta Sans', 'sans-serif'],
+‎+   26                         mono: ['Space Mono', 'monospace']
+‎+   27                     }
+‎+   28                 }
+‎+   29             }
+‎+   30         }
+‎+   31     </script>
+‎+   32     <style>
+‎+   33         * { box-sizing: border-box; }
+‎+   34         body { font-family: 'Plus Jakarta Sans', sans-serif; }
+‎+   35         .font-mono { font-family: 'Space Mono', monospace; }
+‎+   36         
+‎+   37         /* Custom scrollbar */
+‎+   38         ::-webkit-scrollbar { width: 6px; height: 6px; }
+‎+   39         ::-webkit-scrollbar-track { background: transparent; }
+‎+   40         ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 3px; }
+‎+   41         
+‎+   42         /* Animations */
+‎+   43         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+‎+   44         @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+‎+   45         @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.5); } 50% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); } }
+‎+   46         @keyframes scan-line { 0% { top: 0; } 100% { top: 100%; } }
+‎+   47         
+‎+   48         .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+‎+   49         .animate-slide-in { animation: slideIn 0.3s ease-out; }
+‎+   50         .pulse-glow { animation: pulse-glow 2s infinite; }
+‎+   51         
+‎+   52         /* Staggered animations */
+‎+   53         .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+‎+   54         .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+‎+   55         .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+‎+   56         .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+‎+   57         .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+‎+   58         
+‎+   59         /* African pattern background */
+‎+   60         .african-pattern {
+‎+   61             background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+‎+   62         }
+‎+   63         
+‎+   64         /* Glassmorphism */
+‎+   65         .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+‎+   66         .dark .glass { background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); }
+‎+   67         
+‎+   68         /* QR Scanner effect */
+‎+   69         .scanner-overlay { position: relative; overflow: hidden; }
+‎+   70         .scanner-overlay::after {
+‎+   71             content: '';
+‎+   72             position: absolute;
+‎+   73             left: 0;
+‎+   74             width: 100%;
+‎+   75             height: 3px;
+‎+   76             background: linear-gradient(90deg, transparent, #22c55e, transparent);
+‎+   77             animation: scan-line 2s linear infinite;
+‎+   78         }
+‎+   79         
+‎+   80         /* Status indicators */
+‎+   81         .status-online { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+‎+   82         .status-offline { background: #f97316; box-shadow: 0 0 10px #f97316; }
+‎+   83         
+‎+   84         /* Card hover effects */
+‎+   85         .card-hover { transition: all 0.3s ease; }
+‎+   86         .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+‎+   87         
+‎+   88         /* Tab indicator */
+‎+   89         .tab-active { position: relative; }
+‎+   90         .tab-active::after {
+‎+   91             content: '';
+‎+   92             position: absolute;
+‎+   93             bottom: -2px;
+‎+   94             left: 50%;
+‎+   95             transform: translateX(-50%);
+‎+   96             width: 24px;
+‎+   97             height: 3px;
+‎+   98             background: #22c55e;
+‎+   99             border-radius: 2px;
+‎+  100         }
+‎+  101         
+‎+  102         /* Mobile nav */
+‎+  103         .mobile-nav { box-shadow: 0 -4px 20px rgba(0,0,0,0.1); }
+‎+  104         
+‎+  105         /* Route line */
+‎+  106         .route-line { position: relative; }
+‎+  107         .route-line::before {
+‎+  108             content: '';
+‎+  109             position: absolute;
+‎+  110             left: 11px;
+‎+  111             top: 28px;
+‎+  112             bottom: -12px;
+‎+  113             width: 2px;
+‎+  114             background: linear-gradient(to bottom, #22c55e, #22c55e 50%, transparent 50%);
+‎+  115             background-size: 2px 8px;
+‎+  116         }
+‎+  117         .route-line:last-child::before { display: none; }
+‎+  118         
+‎+  119         /* Ticket styling */
+‎+  120         .ticket-tear {
+‎+  121             position: relative;
+‎+  122         }
+‎+  123         .ticket-tear::before {
+‎+  124             content: '';
+‎+  125             position: absolute;
+‎+  126             left: -10px;
+‎+  127             top: 50%;
+‎+  128             transform: translateY(-50%);
+‎+  129             width: 20px;
+‎+  130             height: 20px;
+‎+  131             border-radius: 50%;
+‎+  132             background: inherit;
+‎+  133         }
+‎+  134         .ticket-tear::after {
+‎+  135             content: '';
+‎+  136             position: absolute;
+‎+  137             right: -10px;
+‎+  138             top: 50%;
+‎+  139             transform: translateY(-50%);
+‎+  140             width: 20px;
+‎+  141             height: 20px;
+‎+  142             border-radius: 50%;
+‎+  143             background: inherit;
+‎+  144         }
+‎+  145         
+‎+  146         /* Hide view by default */
+‎+  147         .view { display: none; }
+‎+  148         .view.active { display: block; }
+‎+  149         
+‎+  150         /* Progress ring */
+‎+  151         .progress-ring { transform: rotate(-90deg); }
+‎+  152         
+‎+  153         /* Toast notification */
+‎+  154         .toast {
+‎+  155             position: fixed;
+‎+  156             bottom: 100px;
+‎+  157             left: 50%;
+‎+  158             transform: translateX(-50%) translateY(100px);
+‎+  159             opacity: 0;
+‎+  160             transition: all 0.3s ease;
+‎+  161             z-index: 1000;
+‎+  162         }
+‎+  163         .toast.show {
+‎+  164             transform: translateX(-50%) translateY(0);
+‎+  165             opacity: 1;
+‎+  166         }
+‎+  167 
+‎+  168         /* Modal */
+‎+  169         .modal-overlay {
+‎+  170             position: fixed;
+‎+  171             inset: 0;
+‎+  172             background: rgba(0,0,0,0.5);
+‎+  173             display: flex;
+‎+  174             align-items: center;
+‎+  175             justify-content: center;
+‎+  176             z-index: 100;
+‎+  177             opacity: 0;
+‎+  178             pointer-events: none;
+‎+  179             transition: opacity 0.3s;
+‎+  180         }
+‎+  181         .modal-overlay.show {
+‎+  182             opacity: 1;
+‎+  183             pointer-events: auto;
+‎+  184         }
+‎+  185         .modal-content {
+‎+  186             transform: scale(0.9);
+‎+  187             transition: transform 0.3s;
+‎+  188         }
+‎+  189         .modal-overlay.show .modal-content {
+‎+  190             transform: scale(1);
+‎+  191         }
+‎+  192     </style>
+‎+  193 </head>
+‎+  194 <body class="bg-surface-light dark:bg-surface-dark text-gray-900 dark:text-white min-h-screen african-pattern">
+‎+  195     
+‎+  196     <!-- Header -->
+‎+  197     <header class="sticky top-0 z-50 glass">
+‎+  198         <div class="max-w-7xl mx-auto px-4 py-3">
+‎+  199             <div class="flex items-center justify-between">
+‎+  200                 <!-- Logo -->
+‎+  201                 <div class="flex items-center gap-3">
+‎+  202                     <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
+‎+  203                         <i class="fas fa-bus text-white text-lg"></i>
+‎+  204                     </div>
+‎+  205                     <div>
+‎+  206                         <h1 class="font-mono text-lg font-bold text-primary-600 dark:text-primary-400">MoveAfrika</h1>
+‎+  207                         <p class="text-[10px] text-gray-500 dark:text-gray-400 -mt-1" id="headerSubtitle">Unified Mobility</p>
+‎+  208                     </div>
+‎+  209                 </div>
+‎+  210                 
+‎+  211                 <!-- Status & Actions -->
+‎+  212                 <div class="flex items-center gap-3">
+‎+  213                     <!-- Connection Status -->
+‎+  214                     <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-gray-800 shadow-sm" id="connectionStatus">
+‎+  215                         <div class="w-2 h-2 rounded-full status-online" id="statusDot"></div>
+‎+  216                         <span class="text-xs font-medium" id="statusText">Online</span>
+‎+  217                     </div>
+‎+  218                     
+‎+  219                     <!-- Language Selector -->
+‎+  220                     <select id="langSelector" class="text-xs bg-white dark:bg-gray-800 border-0 rounded-lg px-2 py-1.5 shadow-sm focus:ring-2 focus:ring-primary-500 cursor-pointer">
+‎+  221                         <option value="en">EN</option>
+‎+  222                         <option value="ha">HA</option>
+‎+  223                         <option value="ig">IG</option>
+‎+  224                         <option value="yo">YO</option>
+‎+  225                     </select>
+‎+  226                     
+‎+  227                     <!-- Dark Mode Toggle -->
+‎+  228                     <button id="themeToggle" class="w-9 h-9 rounded-xl bg-white dark:bg-gray-800 shadow-sm flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+‎+  229                         <i class="fas fa-sun text-amber-500 dark:hidden"></i>
+‎+  230                         <i class="fas fa-moon text-blue-400 hidden dark:block"></i>
+‎+  231                     </button>
+‎+  232                 </div>
+‎+  233             </div>
+‎+  234         </div>
+‎+  235     </header>
+‎+  236 
+‎+  237     <!-- Main Content -->
+‎+  238     <main class="max-w-7xl mx-auto px-4 pb-24 pt-4">
+‎+  239         
+‎+  240         <!-- Dashboard View -->
+‎+  241         <div id="dashboardView" class="view active">
+‎+  242             <!-- Welcome Section -->
+‎+  243             <div class="mb-6 animate-fade-in stagger-1">
+‎+  244                 <h2 class="text-2xl font-bold mb-1" id="welcomeText">Welcome back, Admin</h2>
+‎+  245                 <p class="text-gray-500 dark:text-gray-400 text-sm" id="dashboardDate"></p>
+‎+  246             </div>
+‎+  247             
+‎+  248             <!-- Quick Stats -->
+‎+  249             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+‎+  250                 <div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm card-hover animate-fade-in stagger-1">
+‎+  251                     <div class="flex items-center justify-between mb-3">
+‎+  252                         <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center">
+‎+  253                             <i class="fas fa-ticket text-primary-600 dark:text-primary-400"></i>
+‎+  254                         </div>
+‎+  255                         <span class="text-xs text-primary-600 dark:text-primary-400 font-medium bg-primary-50 dark:bg-primary-900/20 px-2 py-1 rounded-full">+12%</span>
+‎+  256                     </div>
+‎+  257                     <p class="text-2xl font-bold font-mono">24,589</p>
+‎+  258                     <p class="text-xs text-gray-500 dark:text-gray-400" id="statTripsToday">Trips Today</p>
+‎+  259                 </div>
+‎+  260                 
+‎+  261                 <div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm card-hover animate-fade-in stagger-2">
+‎+  262                     <div class="flex items-center justify-between mb-3">
+‎+  263                         <div class="w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-xl flex items-center justify-center">
+‎+  264                             <i class="fas fa-naira-sign text-accent-600 dark:text-accent-400"></i>
+‎+  265                         </div>
+‎+  266                         <span class="text-xs text-primary-600 dark:text-primary-400 font-medium bg-primary-50 dark:bg-primary-900/20 px-2 py-1 rounded-full">+8%</span>
+‎+  267                     </div>
+‎+  268                     <p class="text-2xl font-bold font-mono">₦4.2M</p>
+‎+  269                     <p class="text-xs text-gray-500 dark:text-gray-400" id="statRevenue">Revenue Today</p>
+‎+  270                 </div>
+‎+  271                 
+‎+  272                 <div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm card-hover animate-fade-in stagger-3">
+‎+  273                     <div class="flex items-center justify-between mb-3">
+‎+  274                         <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+‎+  275                             <i class="fas fa-bus text-blue-600 dark:text-blue-400"></i>
+‎+  276                         </div>
+‎+  277                         <span class="text-xs text-green-600 font-medium">Active</span>
+‎+  278                     </div>
+‎+  279                     <p class="text-2xl font-bold font-mono">342</p>
+‎+  280                     <p class="text-xs text-gray-500 dark:text-gray-400" id="statActiveBuses">Active Buses</p>
+‎+  281                 </div>
+‎+  282                 
+‎+  283                 <div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm card-hover animate-fade-in stagger-4">
+‎+  284                     <div class="flex items-center justify-between mb-3">
+‎+  285                         <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+‎+  286                             <i class="fas fa-user-check text-purple-600 dark:text-purple-400"></i>
+‎+  287                         </div>
+‎+  288                         <span class="text-xs text-green-600 font-medium">Verified</span>
+‎+  289                     </div>
+‎+  290                     <p class="text-2xl font-bold font-mono">1,247</p>
+‎+  291                     <p class="text-xs text-gray-500 dark:text-gray-400" id="statDrivers">Verified Drivers</p>
+‎+  292                 </div>
+‎+  293             </div>
+‎+  294             
+‎+  295             <!-- Quick Actions -->
+‎+  296             <div class="mb-6 animate-fade-in stagger-3">
+‎+  297                 <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-3" id="quickActionsTitle">QUICK ACTIONS</h3>
+‎+  298                 <div class="grid grid-cols-4 gap-3">
+‎+  299                     <button onclick="showView('ticketingView')" class="bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl p-4 flex flex-col items-center gap-2 shadow-lg hover:shadow-xl transition-shadow">
+‎+  300                         <i class="fas fa-qrcode text-2xl"></i>
+‎+  301                         <span class="text-xs font-medium" id="actionBuyTicket">Buy Ticket</span>
+‎+  302                     </button>
+‎+  303                     <button onclick="showView('routesView')" class="bg-gradient-to-br from-accent-500 to-accent-600 text-white rounded-2xl p-4 flex flex-col items-center gap-2 shadow-lg hover:shadow-xl transition-shadow">
+‎+  304                         <i class="fas fa-route text-2xl"></i>
+‎+  305                         <span class="text-xs font-medium" id="actionRoutes">Routes</span>
+‎+  306                     </button>
+‎+  307                     <button onclick="showView('trackView')" class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl p-4 flex flex-col items-center gap-2 shadow-lg hover:shadow-xl transition-shadow">
+‎+  308                         <i class="fas fa-location-dot text-2xl"></i>
+‎+  309                         <span class="text-xs font-medium" id="actionTrack">Track Trip</span>
+‎+  310                     </button>
+‎+  311                     <button onclick="showEmergencyModal()" class="bg-gradient-to-br from-red-500 to-red-600 text-white rounded-2xl p-4 flex flex-col items-center gap-2 shadow-lg hover:shadow-xl transition-shadow">
+‎+  312                         <i class="fas fa-shield-halved text-2xl"></i>
+‎+  313                         <span class="text-xs font-medium" id="actionSOS">SOS</span>
+‎+  314                     </button>
+‎+  315                 </div>
+‎+  316             </div>
+‎+  317             
+‎+  318             <!-- Live Fleet Map Preview -->
+‎+  319             <div class="bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-sm mb-6 animate-fade-in stagger-4">
+‎+  320                 <div class="p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+‎+  321                     <h3 class="font-semibold" id="liveFleetTitle">Live Fleet Map</h3>
+‎+  322                     <span class="text-xs text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:underline" id="viewAllMap">View All →</span>
+‎+  323                 </div>
+‎+  324                 <div class="relative h-48 bg-gradient-to-br from-primary-50 to-blue-50 dark:from-gray-800 dark:to-gray-900">
+‎+  325                     <!-- Stylized Map -->
+‎+  326                     <svg class="w-full h-full" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+‎+  327                         <!-- Roads -->
+‎+  328                         <path d="M0 100 Q100 80 200 100 T400 100" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.3"/>
+‎+  329                         <path d="M50 0 Q60 100 50 200" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.3"/>
+‎+  330                         <path d="M150 0 Q140 100 150 200" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.3"/>
+‎+  331                         <path d="M300 0 Q310 100 300 200" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.3"/>
+‎+  332                         
+‎+  333                         <!-- Bus markers -->
+‎+  334                         <g class="bus-marker" transform="translate(80, 90)">
+‎+  335                             <circle r="12" fill="#22c55e" opacity="0.3"><animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite"/></circle>
+‎+  336                             <circle r="8" fill="#22c55e"/>
+‎+  337                             <text x="0" y="4" text-anchor="middle" fill="white" font-size="8" font-weight="bold">🚌</text>
+‎+  338                         </g>
+‎+  339                         <g class="bus-marker" transform="translate(200, 105)">
+‎+  340                             <circle r="12" fill="#f97316" opacity="0.3"><animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite" begin="0.5s"/></circle>
+‎+  341                             <circle r="8" fill="#f97316"/>
+‎+  342                             <text x="0" y="4" text-anchor="middle" fill="white" font-size="8" font-weight="bold">🚌</text>
+‎+  343                         </g>
+‎+  344                         <g class="bus-marker" transform="translate(320, 95)">
+‎+  345                             <circle r="12" fill="#22c55e" opacity="0.3"><animate attributeName="r" values="12;18;12" dur="2s" repeatCount="indefinite" begin="1s"/></circle>
+‎+  346                             <circle r="8" fill="#22c55e"/>
+‎+  347                             <text x="0" y="4" text-anchor="middle" fill="white" font-size="8" font-weight="bold">🚌</text>
+‎+  348                         </g>
+‎+  349                     </svg>
+‎+  350                     
+‎+  351                     <!-- Legend -->
+‎+  352                     <div class="absolute bottom-3 left-3 flex gap-3">
+‎+  353                         <div class="flex items-center gap-1 bg-white/80 dark:bg-gray-800/80 px-2 py-1 rounded-full text-xs">
+‎+  354                             <span class="w-2 h-2 bg-primary-500 rounded-full"></span>
+‎+  355                             <span id="legendOnTime">On Time</span>
+‎+  356                         </div>
+‎+  357                         <div class="flex items-center gap-1 bg-white/80 dark:bg-gray-800/80 px-2 py-1 rounded-full text-xs">
+‎+  358                             <span class="w-2 h-2 bg-accent-500 rounded-full"></span>
+‎+  359                             <span id="legendDelayed">Delayed</span>
+‎+  360                         </div>
+‎+  361                     </div>
+‎+  362                 </div>
+‎+  363             </div>
+‎+  364             
+‎+  365             <!-- Recent Trips -->
+‎+  366             <div class="bg-white dark:bg-card-dark rounded-2xl shadow-sm animate-fade-in stagger-5">
+‎+  367                 <div class="p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+‎+  368                     <h3 class="font-semibold" id="recentTripsTitle">Recent Trips</h3>
+‎+  369                     <span class="text-xs text-primary-600 dark:text-primary-400 font-medium cursor-pointer hover:underline" id="viewAllTrips">View All →</span>
+‎+  370                 </div>
+‎+  371                 <div class="divide-y divide-gray-100 dark:divide-gray-700">
+‎+  372                     <div class="p-4 flex items-center gap-4">
+‎+  373                         <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center">
+‎+  374                             <i class="fas fa-bus text-primary-600 dark:text-primary-400"></i>
+‎+  375                         </div>
+‎+  376                         <div class="flex-1">
+‎+  377                             <p class="font-medium text-sm">Lagos → Ibadan</p>
+‎+  378                             <p class="text-xs text-gray-500">BUS-2847 • 08:30 AM</p>
+‎+  379                         </div>
+‎+  380                         <div class="text-right">
+‎+  381                             <p class="font-mono font-bold text-sm">₦3,500</p>
+‎+  382                             <span class="text-xs text-primary-600 bg-primary-50 dark:bg-primary-900/30 px-2 py-0.5 rounded-full" id="statusCompleted">Completed</span>
+‎+  383                         </div>
+‎+  384                     </div>
+‎+  385                     <div class="p-4 flex items-center gap-4">
+‎+  386                         <div class="w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-xl flex items-center justify-center">
+‎+  387                             <i class="fas fa-bus text-accent-600 dark:text-accent-400"></i>
+‎+  388                         </div>
+‎+  389                         <div class="flex-1">
+‎+  390                             <p class="font-medium text-sm">Kano → Kaduna</p>
+‎+  391                             <p class="text-xs text-gray-500">BUS-1923 • 09:15 AM</p>
+‎+  392                         </div>
+‎+  393                         <div class="text-right">
+‎+  394                             <p class="font-mono font-bold text-sm">₦2,800</p>
+‎+  395                             <span class="text-xs text-blue-600 bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded-full" id="statusInProgress">In Progress</span>
+‎+  396                         </div>
+‎+  397                     </div>
+‎+  398                     <div class="p-4 flex items-center gap-4">
+‎+  399                         <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+‎+  400                             <i class="fas fa-bus text-purple-600 dark:text-purple-400"></i>
+‎+  401                         </div>
+‎+  402                         <div class="flex-1">
+‎+  403                             <p class="font-medium text-sm">Abuja → Jos</p>
+‎+  404                             <p class="text-xs text-gray-500">BUS-3421 • 10:00 AM</p>
+‎+  405                         </div>
+‎+  406                         <div class="text-right">
+‎+  407                             <p class="font-mono font-bold text-sm">₦4,200</p>
+‎+  408                             <span class="text-xs text-amber-600 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-full" id="statusScheduled">Scheduled</span>
+‎+  409                         </div>
+‎+  410                     </div>
+‎+  411                 </div>
+‎+  412             </div>
+‎+  413         </div>
+‎+  414         
+‎+  415         <!-- Ticketing View -->
+‎+  416         <div id="ticketingView" class="view">
+‎+  417             <div class="mb-6">
+‎+  418                 <button onclick="showView('dashboardView')" class="flex items-center gap-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 mb-4">
+‎+  419                     <i class="fas fa-arrow-left"></i>
+‎+  420                     <span id="backText">Back</span>
+‎+  421                 </button>
+‎+  422                 <h2 class="text-2xl font-bold" id="ticketingTitle">Digital Ticketing</h2>
+‎+  423                 <p class="text-gray-500 dark:text-gray-400 text-sm" id="ticketingSubtitle">Buy, scan, or manage your tickets</p>
+‎+  424             </div>
+‎+  425             
+‎+  426             <!-- Payment Methods -->
+‎+  427             <div class="bg-white dark:bg-card-dark rounded-2xl p-4 shadow-sm mb-6 animate-fade-in">
+‎+  428                 <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-4" id="paymentMethodsTitle">PAYMENT METHODS</h3>
+‎+  429                 <div class="grid grid-cols-3 gap-3">
+‎+  430                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/20" data-method="wallet">
+‎+  431                         <i class="fas fa-wallet text-xl text-primary-600 dark:text-primary-400"></i>
+‎+  432                         <span class="text-xs font-medium" id="payWallet">Wallet</span>
+‎+  433                     </button>
+‎+  434                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary-300" data-method="card">
+‎+  435                         <i class="fas fa-credit-card text-xl text-gray-600 dark:text-gray-400"></i>
+‎+  436                         <span class="text-xs font-medium" id="payCard">Card</span>
+‎+  437                     </button>
+‎+  438                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary-300" data-method="bank">
+‎+  439                         <i class="fas fa-building-columns text-xl text-gray-600 dark:text-gray-400"></i>
+‎+  440                         <span class="text-xs font-medium" id="payBank">Bank</span>
+‎+  441                     </button>
+‎+  442                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary-300" data-method="ussd">
+‎+  443                         <i class="fas fa-hashtag text-xl text-gray-600 dark:text-gray-400"></i>
+‎+  444                         <span class="text-xs font-medium">USSD</span>
+‎+  445                     </button>
+‎+  446                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary-300" data-method="qr">
+‎+  447                         <i class="fas fa-qrcode text-xl text-gray-600 dark:text-gray-400"></i>
+‎+  448                         <span class="text-xs font-medium">QR Pay</span>
+‎+  449                     </button>
+‎+  450                     <button class="payment-method-btn flex flex-col items-center gap-2 p-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-primary-300" data-method="nfc">
+‎+  451                         <i class="fas fa-wifi text-xl text-gray-600 dark:text-gray-400 rotate-90"></i>
+‎+  452                      
